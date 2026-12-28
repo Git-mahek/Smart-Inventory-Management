@@ -24,23 +24,6 @@ The average uses recent sales (up to the last 30 days). It is a simple moving-av
 - Firebase Authentication
 - Cloud Firestore
 
-## Getting started
-
-You need Node.js (a current LTS version), npm and a Firebase project with Authentication and Firestore enabled.
-
-```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPO.git
-cd YOUR-REPO
-npm install
-```
-
-Add your Firebase web config in `src/services/firebase.js`, then publish the rules in `firestore.rules` from the Firebase console.
-
-```bash
-npm run dev      # start the development server
-npm run build    # create a production build in dist/
-```
-
 ## Project structure
 
 ```
@@ -51,10 +34,6 @@ src/
   services/     Firebase setup and Firestore functions
   utils/        Batch, date, expiry and forecast helpers
 ```
-
-## Deployment
-
-The app can be deployed on Vercel using the Vite preset (build command `npm run build`, output directory `dist`). After deploying, add the Vercel domain under **Authentication > Settings > Authorized domains** in Firebase.
 
 ## Known limitations
 
