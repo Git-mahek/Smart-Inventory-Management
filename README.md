@@ -2,6 +2,8 @@
 
 A web app for tracking stock by batch, recording sales and spotting products that are about to run out or expire. Built with React, Vite and Firebase.
 
+## Live demo: https://smartinventorymanagement-xi.vercel.app?_vercel_share=EhGn84bAhpaxxjTcxOMQsSE1HwuAf4y1
+
 ## Features
 
 - **Authentication:** sign up, log in and log out. Each user sees only their own data.
