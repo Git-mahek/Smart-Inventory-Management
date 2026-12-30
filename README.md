@@ -1,16 +1,45 @@
-# React + Vite
+# Smart Inventory Management
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web app for tracking stock by batch, recording sales and spotting products that are about to run out or expire. Built with React, Vite and Firebase.
 
-Currently, two official plugins are available:
+## Live demo: https://smartinventorymanagement-xi.vercel.app?_vercel_share=EhGn84bAhpaxxjTcxOMQsSE1HwuAf4y1
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Authentication:** sign up, log in and log out. Each user sees only their own data.
+- **Inventory:** add, edit and delete products, with SKU, category, prices and reorder level. Search and filter the list.
+- **Batch tracking:** each product can hold several batches, each with its own quantity, cost price and expiry date.
+- **Sales:** stock is taken from the earliest-expiring, non-expired batch first.
+- **Dashboard:** today's sales, low-stock items, expiring batches and recent sales.
+- **Reports:** revenue, cost, gross profit and units sold for a date range.
+- **Stock forecast:** estimated days until a product runs out.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## How the forecast works
 
-## Expanding the Oxlint configuration
+`days left = non-expired stock / average daily sales`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The average uses recent sales (up to the last 30 days). It is a simple moving-average estimate, not machine learning.
+
+## Tech stack
+
+- React and Vite
+- Firebase Authentication
+- Cloud Firestore
+
+## Project structure
+
+```
+src/
+  components/   Reusable UI (navbar, product form, alert badge)
+  context/      Authentication state
+  pages/        Dashboard, Inventory, Sales, Reports, Login
+  services/     Firebase setup and Firestore functions
+  utils/        Batch, date, expiry and forecast helpers
+```
+
+## Known limitations
+
+- Security rules do not validate the values inside each batch.
+- Security rules do not enforce that a sale reduces stock; the app does this.
+- Inventories cannot be shared between users.
+- Each sale covers a single product.
