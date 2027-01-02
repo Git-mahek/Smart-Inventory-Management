@@ -26,13 +26,16 @@ export function AuthProvider({ children }) {
   ), [])
 
   async function refreshUser() {
-    if (!auth.currentUser) return false
-    await auth.currentUser.reload()
-    setUser(auth.currentUser)
-    if (auth.currentUser.emailVerified) {
+    const currentUser = auth.currentUser
+    if (!currentUser) return false
+
+    await currentUser.reload()
+    await currentUser.getIdToken(true)
+    setUser(currentUser)
+    if (currentUser.emailVerified) {
       setPendingVerification(false)
     }
-    return auth.currentUser.emailVerified
+    return currentUser.emailVerified
   }
 
   return (

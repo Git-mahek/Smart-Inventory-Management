@@ -1,33 +1,58 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /products/{productId} {
-      function isValidProduct() {
-        return request.auth != null
-          && request.resource.data.keys().hasAll([
-            'name',
-            'quantity',
-            'expiryDate',
-            'userId',
-            'createdAt'
-          ])
-          && request.resource.data.keys().hasOnly([
-            'name',
-            'quantity',
-            'expiryDate',
-            'userId',
-            'createdAt'
-          ])
-          && request.resource.data.name is string
-          && request.resource.data.quantity is int
-          && request.resource.data.expiryDate is string
-          && request.resource.data.userId == request.auth.uid
-          && request.resource.data.createdAt == request.time;
-      }
 
-      allow read: if request.auth != null
-        && resource.data.userId == request.auth.uid;
-      allow create: if isValidProduct();
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function owns(data) {
+      return signedIn() && data.userId == request.auth.uid;
+    }
+
+    function validProduct(d) {
+      return d.name is string && d.name.size() > 0
+        && d.sku is string && d.sku.size() > 0
+        && d.category is string && d.category.size() > 0
+        && d.quantity is int && d.quantity >= 0
+        && d.reorderLevel is int && d.reorderLevel >= 0
+        && d.costPrice is number && d.costPrice >= 0
+        && d.sellingPrice is number && d.sellingPrice >= 0
+        && d.expiryDate is string
+        && d.batches is list;
+    }
+
+    function validSale(d) {
+      return d.productId is string && d.productId.size() > 0
+        && d.sku is string
+        && d.name is string && d.name.size() > 0
+        && d.quantity is int && d.quantity >= 1
+        && d.sellingPrice is number && d.sellingPrice >= 0
+        && d.total is number && d.total >= 0
+        && math.abs(d.total - d.quantity * d.sellingPrice) < 0.01
+        && d.batchesUsed is list && d.batchesUsed.size() >= 1
+        && d.soldAt is string && d.soldAt.size() > 0
+        && d.createdAt == request.time;
+    }
+
+    match /products/{productId} {
+      // resource == null lets the duplicate-SKU check run
+      allow get: if signedIn() && (resource == null || owns(resource.data));
+      allow list, delete: if owns(resource.data);
+      allow create: if owns(request.resource.data)
+        && validProduct(request.resource.data);
+      allow update: if owns(resource.data)
+        && owns(request.resource.data)
+        && validProduct(request.resource.data);
+    }
+
+    match /sales/{saleId} {
+      allow read: if owns(resource.data);
+      allow create: if owns(request.resource.data)
+        && validSale(request.resource.data);
+      allow update, delete: if false;
     }
   }
 }

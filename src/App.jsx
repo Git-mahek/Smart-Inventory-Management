@@ -34,7 +34,7 @@ function ProtectedRoute({ children }) {
   const location = useLocation()
 
   if (loading || authError) return <AuthLoading />
-  if (!user || pendingVerification) {
+  if (!user || !user.emailVerified || pendingVerification) {
     return <Navigate to="/login" replace state={{ from: location }} />
   }
   return children
@@ -45,7 +45,7 @@ function LoginRoute() {
   const location = useLocation()
 
   if (loading || authError) return <AuthLoading />
-  if (user && !pendingVerification) {
+  if (user && user.emailVerified && !pendingVerification) {
     return <Navigate to={location.state?.from?.pathname || '/dashboard'} replace />
   }
   return <Login />

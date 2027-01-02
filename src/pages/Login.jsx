@@ -53,7 +53,7 @@ export default function Login() {
   const [statusMessage, setStatusMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const needsVerification = Boolean(user && pendingVerification)
+  const needsVerification = Boolean(user && (!user.emailVerified || pendingVerification))
 
   function handleToggleMode() {
     setIsSignUp((current) => !current)
