@@ -42,7 +42,12 @@ src/
 - Create .env.local with your VITE_FIREBASE_* values, and commit a .env.example with the names only.
 - Publish firestore.rules.
 - Run npm run dev.
-  
+
+## Tests
+
+- Run `npm test` for the batch, expiry, sale quantity, and stock forecast unit tests.
+- Run `npm run test:rules` for Firestore security rules tests using the local emulator. Java 21 or newer is required; Firebase downloads the emulator the first time.
+
 ## Known limitations
 
 - Security rules do not validate the values inside each batch.
