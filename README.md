@@ -36,7 +36,13 @@ src/
   services/     Firebase setup and Firestore functions
   utils/        Batch, date, expiry and forecast helpers
 ```
-
+## Setup steps
+- Run npm install.
+- Create a Firebase project, then enable Email/Password sign-in and Firestore.
+- Create .env.local with your VITE_FIREBASE_* values, and commit a .env.example with the names only.
+- Publish firestore.rules.
+- Run npm run dev.
+  
 ## Known limitations
 
 - Security rules do not validate the values inside each batch.
